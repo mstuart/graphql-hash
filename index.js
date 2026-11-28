@@ -5,9 +5,9 @@ import { createHash } from "node:crypto";
 // around structural punctuation.
 function normalizeOutsideStrings(segment) {
   return segment
-    .replaceAll(/#[^\r\n]*/g, "")
-    .replaceAll(/\s+/g, " ")
-    .replaceAll(/\s*([{}(),:@=])\s*/g, "$1");
+    .replaceAll(/#[^\r\n]*/gu, "")
+    .replaceAll(/\s+/gu, " ")
+    .replaceAll(/\s*(?<punctuation>[{}(),:@=])\s*/gu, "$<punctuation>");
 }
 
 function findBlockStringEnd(query, start) {

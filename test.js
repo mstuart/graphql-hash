@@ -1,7 +1,7 @@
 import test from "ava";
 import graphqlHash, { normalizeQuery } from "./index.js";
 
-const HEX_PATTERN = /^[\da-f]+$/;
+const HEX_PATTERN = /^[\da-f]+$/u;
 
 test("identical queries produce same hash", (t) => {
   const hash1 = graphqlHash("{ user { name } }");
