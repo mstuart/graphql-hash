@@ -46,6 +46,13 @@ test("returns a 64-character hex string for sha256", (t) => {
   t.is(hash.length, 64);
 });
 
+test("matches the documented SHA-256 example", (t) => {
+  t.is(
+    graphqlHash("{ user { name } }"),
+    "2b6fe3dd012d5f8dc524806e42dbdd7e4e6b74088308ce540dbd880f440d021a"
+  );
+});
+
 test("custom algorithm works", (t) => {
   const hash = graphqlHash("{ user { name } }", { algorithm: "md5" });
   t.is(hash.length, 32);

@@ -35,7 +35,7 @@ Generate a deterministic hash of a GraphQL query for caching and persisted queri
 import graphqlHash from 'graphql-hash';
 
 graphqlHash('{ user { name } }');
-//=> 'a1b2c3...'
+//=> '2b6fe3dd012d5f8dc524806e42dbdd7e4e6b74088308ce540dbd880f440d021a'
 ```
 */
 export default function graphqlHash(query: string, options?: Options): string;
