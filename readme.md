@@ -26,7 +26,7 @@ npm install graphql-hash
 import graphqlHash from 'graphql-hash';
 
 graphqlHash('{ user { name } }');
-//=> 'e3b0c44298fc1c14...'
+//=> '2b6fe3dd012d5f8dc524806e42dbdd7e4e6b74088308ce540dbd880f440d021a'
 
 // Whitespace and comments don't affect the hash
 graphqlHash(`
@@ -37,14 +37,14 @@ graphqlHash(`
 		}
 	}
 `);
-//=> 'e3b0c44298fc1c14...' (same hash)
+//=> '2b6fe3dd012d5f8dc524806e42dbdd7e4e6b74088308ce540dbd880f440d021a' (same hash)
 ```
 
 ## API
 
 ### graphqlHash(query, options?)
 
-Returns a hex-encoded hash `string`.
+Returns a hex-encoded hash `string` of the normalized query, not the original source text.
 
 #### query
 
