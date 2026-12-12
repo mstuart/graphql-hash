@@ -100,7 +100,9 @@ The hash algorithm to use. Any algorithm supported by `node:crypto` can be used.
 
 ### normalizeQuery(query)
 
-Returns a normalized `string` with comments stripped, whitespace collapsed, and spaces removed around structural characters.
+Returns a normalized `string` with comments stripped, whitespace collapsed, and spaces removed around structural characters outside string literals. Regular and block string literals retain their original spelling.
+
+The normalizer keeps commas and preserves field order. Equivalent GraphQL operations can therefore produce different hashes. This matters when using the hash as a persisted-query identifier.
 
 #### query
 

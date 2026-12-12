@@ -29,3 +29,8 @@ for (const backslashCount of [1, 2, 3, 4]) {
     t.not(graphqlHash(first), graphqlHash(second));
   });
 }
+
+test("normalization keeps commas and field order", (t) => {
+  t.is(normalizeQuery("{ second, first }"), "{second,first}");
+  t.is(normalizeQuery("{ first second }"), "{first second}");
+});
