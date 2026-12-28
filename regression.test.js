@@ -34,3 +34,11 @@ test("normalization keeps commas and field order", (t) => {
   t.is(normalizeQuery("{ second, first }"), "{second,first}");
   t.is(normalizeQuery("{ first second }"), "{first second}");
 });
+
+test("normalization removes whitespace around list brackets", (t) => {
+  const plain = "{ users(ids: [1, 2]) { id } }";
+  const spaced = "{ users(ids: [ 1, 2 ]) { id } }";
+  t.is(normalizeQuery(plain), "{users(ids:[1,2]){id}}");
+  t.is(normalizeQuery(spaced), normalizeQuery(plain));
+  t.is(graphqlHash(spaced), graphqlHash(plain));
+});
