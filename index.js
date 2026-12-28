@@ -7,7 +7,7 @@ function normalizeOutsideStrings(segment) {
   return segment
     .replaceAll(/#[^\r\n]*/gu, "")
     .replaceAll(/\s+/gu, " ")
-    .replaceAll(/\s*(?<punctuation>[{}(),:@=])\s*/gu, "$<punctuation>");
+    .replaceAll(/\s*(?<punctuation>[{}(),:@=[\]])\s*/gu, "$<punctuation>");
 }
 
 function findBlockStringEnd(query, start) {
